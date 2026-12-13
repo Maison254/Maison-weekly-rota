@@ -104,7 +104,7 @@ body:not(.mgr) .mo{display:none!important}
 <div id="dates"></div>
 <div id="meta"></div>
 <div id="weekbar" class="scroll"></div>
-<div id="tabs" class="scroll tabs"><button data-v="rota" class="on">Rota</button><button data-v="today">Today</button><button data-v="me">My week</button><button data-v="now">Who is on</button><button class="mo" data-v="ins" id="tabIns">Insights</button><button class="mo" data-v="abs">Absences</button><button class="mo" data-v="staff">Staff</button><button class="mo" data-v="arch">Archive</button></div>
+<div id="tabs" class="scroll tabs"><button data-v="rota" class="on">Rota</button><button data-v="today">Today</button><button data-v="me">My week</button><button data-v="now">Who is on</button><button class="mo" data-v="ins" id="tabIns">Insights</button><button data-v="abs">Absences</button><button class="mo" data-v="staff">Staff</button><button class="mo" data-v="arch">Archive</button></div>
 
 <div id="v-rota" class="view act"><div id="chg" class="mo"></div>
 <div class="frow"><input id="q" placeholder="Search name"><div id="depts" class="scroll"></div></div>
@@ -379,10 +379,10 @@ function renderAbs(){const m=$("mon").value,L=absList(m),T=Object.keys(TYPES),by
 Object.keys(DB.weeks).forEach(w=>{for(let d=0;d<7;d++){const date=addD(w,d);if(!date.startsWith(m))continue;NAMES.forEach(n=>{if(DB.weeks[w][n][d]=="LEAVE")lv[n]=(lv[n]||0)+1})}});
 const tot=n=>by[n]?Object.values(by[n]).reduce((a,b)=>a+b,0):0,ns=[...new Set([...Object.keys(by),...Object.keys(lv)])].sort((a,b)=>tot(b)-tot(a)||(lv[b]||0)-(lv[a]||0));
 $("sum").innerHTML=`<tr><th>Name</th>${T.map(t=>`<th>${t}</th>`).join("")}<th>Total</th><th>Leave days</th></tr>`+(ns.length?ns.map(n=>`<tr><td><b>${n}</b> <small>${roleOf(n)}</small></td>${T.map(t=>`<td>${(by[n]||{})[t]||"–"}</td>`).join("")}<td><b>${tot(n)||"–"}</b></td><td>${lv[n]||"–"}</td></tr>`).join("")+`<tr><td><b>All staff</b></td>${T.map(t=>`<td><b>${L.filter(x=>x.t==t).length}</b></td>`).join("")}<td><b>${L.length}</b></td><td><b>${Object.values(lv).reduce((a,b)=>a+b,0)}</b></td></tr>`:`<tr><td colspan="${T.length+3}">No absences or leave recorded for this month.</td></tr>`);
-$("log").innerHTML=`<tr><th>Date</th><th>Name</th><th>Shift</th><th>Type</th><th>Note</th><th></th></tr>`+L.map(x=>`<tr><td>${fmt(x.d,{weekday:"short",day:"numeric",month:"short"})}</td><td>${x.n}</td><td>${x.sh||""}</td><td><span class="chip t-${x.t}">${tn(x.t)}</span></td><td style="text-align:left">${x.note||""}</td><td><button data-del="${x.n}|${x.d}">✕</button></td></tr>`).join("");
+$("log").innerHTML=`<tr><th>Date</th><th>Name</th><th>Shift</th><th>Type</th><th class="mo">Note</th><th class="mo"></th></tr>`+L.map(x=>`<tr><td>${fmt(x.d,{weekday:"short",day:"numeric",month:"short"})}</td><td>${x.n}</td><td>${x.sh||""}</td><td><span class="chip t-${x.t}">${tn(x.t)}</span></td><td class="mo" style="text-align:left">${x.note||""}</td><td class="mo"><button data-del="${x.n}|${x.d}">✕</button></td></tr>`).join("");
 const S=DB.swaps.filter(s=>s.date.startsWith(m)).slice().reverse();
 $("swaps").innerHTML=`<tr><th>Date</th><th>What happened</th></tr>`+(S.length?S.map(s=>`<tr><td>${fmt(s.date)}</td><td style="text-align:left">${s.txt}</td></tr>`).join(""):`<tr><td colspan="2">No swaps or cover this month.</td></tr>`)}
-$("log").onclick=async e=>{const k=e.target.dataset.del;if(k&&await ask("Remove this entry?")){push();delete DB.abs[k];save();renderAll()}};
+$("log").onclick=async e=>{if(!MGR)return;const k=e.target.dataset.del;if(k&&await ask("Remove this entry?")){push();delete DB.abs[k];save();renderAll()}};
 $("mon").oninput=renderAbs;
 /* archive */
 const absIn=w=>Object.keys(DB.abs).filter(k=>{const d=k.split("|")[1];return d>=w&&d<=addD(w,6)}).length;
