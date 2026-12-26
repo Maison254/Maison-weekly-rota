@@ -556,14 +556,15 @@ $("pok").onclick=async()=>{const date=$("pdate").value;if(!date)return toast("Pi
 $("pno").onclick=()=>$("pdlg").close();
 /* ===== Monthly report ===== */
 function reportRows(m){const today=iso(new Date()),[y,mm]=m.split("-").map(Number),start=m+"-01",end=iso(new Date(y,mm,0)),cut=end<today?end:today,days=[];for(let d=start;d<=cut;d=addD(d,1))days.push(d);
-const people=[...NAMES.map(n=>({n,sec:roleOf(n),till:cut})),...DB.former.filter(f=>!NAMES.includes(f.n)&&f.left>=start).map(f=>({n:f.n,sec:f.role+" (left "+f.left+")",till:f.left}))];
-const rows=[["Name","Section","Days worked","AM","MID","PM","Holidays worked","Leave taken","Leave left","PH earned","PH used","PH balance","Late","Absent","Sick","Permission"]];
-people.forEach(({n,sec,till})=>{const c={days:0,AM:0,MID:0,PM:0,hol:0,LEAVE:0,PH:0,LATE:0,ABS:0,SICK:0,PERM:0},to=till<cut?till:cut;
-days.filter(d=>d<=to).forEach(d=>{const sh=shiftOn(n,d),a=isAbs(n,d);if(phOk(n,d)){c.days++;c[sh]++;if(DB.hol[d])c.hol++}if(sh=="LEAVE")c.LEAVE++;if(sh=="PH")c.PH++;if(a&&TYPES[a.t])c[a.t]++});
+const people=[...NAMES.map(n=>({n,role:roleOf(n),sec:roleOf(n),till:cut})),...DB.former.filter(f=>!NAMES.includes(f.n)&&f.left>=start).map(f=>({n:f.n,role:f.role,sec:f.role+" (left "+f.left+")",till:f.left}))];
+const head=["Name","Section","Days worked","Holidays worked","Leave taken","Leave left","PH earned","PH used","PH balance","Late","Absent","Sick","Permission"],rows=[];
+[...new Set([...ROLES.map(r=>r[0]),...people.map(x=>x.role)])].forEach(role=>{const group=people.filter(x=>x.role==role);if(!group.length)return;if(rows.length)rows.push([]);rows.push([role],head);
+group.forEach(({n,sec,till})=>{const c={days:0,hol:0,LEAVE:0,PH:0,LATE:0,ABS:0,SICK:0,PERM:0},to=till<cut?till:cut;
+days.filter(d=>d<=to).forEach(d=>{const sh=shiftOn(n,d),a=isAbs(n,d);if(phOk(n,d)){c.days++;if(DB.hol[d])c.hol++}if(sh=="LEAVE")c.LEAVE++;if(sh=="PH")c.PH++;if(a&&TYPES[a.t])c[a.t]++});
 const left=entOf(n)-shiftDates(n,"LEAVE").filter(d=>d.startsWith(String(y))&&d<=to).length,cr=phCredits(n).filter(x=>x.date<=cut),earned=cr.filter(x=>x.date>=start).length,bal=cr.length-phDates(n).filter(d=>d<=to).length;
-rows.push([n,sec,c.days,c.AM,c.MID,c.PM,c.hol,c.LEAVE,left,earned,c.PH,bal,c.LATE,c.ABS,c.SICK,c.PERM])});
+rows.push([n,sec,c.days,c.hol,c.LEAVE,left,earned,c.PH,bal,c.LATE,c.ABS,c.SICK,c.PERM])})});
 const gap=days.filter(d=>!DB.weeks[mondayOf(pd(d))]);
-rows.push([],["Maison report for "+fmt(start,{month:"long",year:"numeric"})+", counted up to "+longD(cut)],["Days worked excludes absent, sick and permission days. Late counts as worked."],["Leave left and PH balance are as at that date. Days booked later are not deducted."]);
+rows.push([],["Maison report for "+fmt(start,{month:"long",year:"numeric"})+", counted up to "+longD(cut)],["Late counts as worked. Days booked after that date are not deducted."]);
 const runs=[];gap.forEach(d=>{const r=runs[runs.length-1];r&&addD(r[1],1)==d?r[1]=d:runs.push([d,d])});
 if(gap.length)rows.push([`No rota saved for ${gap.length} day(s), so they are not counted: ${runs.map(([a,b])=>a==b?fmt(a):fmt(a)+" to "+fmt(b)).join("; ")}.`]);
 return rows}
