@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Maison · Weekly Rota</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#5f93b5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Maison Rota">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <meta name="claude:search" content="A weekly staff rota planner for Maison, a French café, pâtisserie and bistro, styled in powder blue, cream and gold. Managers set AM, MID and PM shifts, track absences, cover, hours and labour cost. Looks like a shift scheduling grid with tabs for Rota, Today, Insights, Absences and Archive.">
 <style>
@@ -105,15 +107,24 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--main);outline
 @media(max-width:480px){#banner{gap:6px;padding:6px 10px}.logo{width:38px;height:37px}.ttl{font-size:1.15em}.subt{font-size:.9em}.tag{white-space:nowrap}td.c .pill{padding:6px 0}}
 #more{display:none}#more.open{display:flex}
 .salrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}.salrow input{width:120px;text-align:right}.card td.sub{text-align:left;font-size:.82em;color:var(--mut)}.card td.grp{text-align:left;font-weight:700;background:var(--head)}
+#ny{text-align:center;border:2px solid #b8975a;border-radius:14px;padding:8px;margin-bottom:8px;background:linear-gradient(120deg,rgba(184,151,90,.12),rgba(212,175,55,.3),rgba(184,151,90,.12))}#ny b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6em}#ny span{font-size:.9em;color:var(--mut)}#ny[hidden]{display:none}#nyMe{text-align:center;border:2px solid #b8975a;border-radius:14px;padding:10px;margin-bottom:10px;background:rgba(212,175,55,.18)}#nyMe b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5em}
+#sparks{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}#sparks i{position:absolute;top:-5vh;font-style:normal;color:#c9a227;text-shadow:0 0 5px rgba(212,175,55,.7);animation:drizzle linear infinite}
+#sparks i.cf{width:7px;height:12px;border-radius:2px;text-shadow:none;animation-name:confetti}
+@keyframes confetti{0%{transform:translate(0,0) rotate(0) rotateY(0);opacity:0}8%{opacity:1}90%{opacity:.85}100%{transform:translate(-36px,110vh) rotate(540deg) rotateY(720deg);opacity:0}}
+@keyframes drizzle{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}85%{opacity:.7}100%{transform:translate(24px,110vh) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#sparks{display:none}}
+.warnbar{border:2px solid var(--warn);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:var(--card);font-weight:600}.warnbar button{margin:4px 4px 0 0}
+#tip{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;z-index:60;display:flex;gap:8px;align-items:flex-start;background:var(--card);border:2px solid var(--main);border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px #0004;font-size:14px;max-height:45vh;overflow:auto}#tip[hidden]{display:none}#tipText{flex:1}#tipX{min-width:36px;min-height:36px}
+#t th[data-hol],#t td[data-low]{cursor:pointer}
 </style></head><body data-theme="light">
 <div id="banner"><img class="logo" alt="Maison" src="data:image/jpeg;base64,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"><span class="ttlw"><span class="ttl">Maison · Weekly Rota</span><span class="subt">Café · Pâtisserie · Bistro</span></span><span class="tag" id="tag"></span><span class="sp"></span><button id="dark" title="Light / dark">◐</button><button id="mgrBtn">🔒 Manager</button></div>
-<div class="orn"><i class="fl"></i></div><div id="lastEd"></div>
+<div class="orn"><i class="fl"></i></div><div id="lastEd"></div><div id="warns" role="alert"></div>
 <div id="dates"></div>
 <div id="meta"></div>
 <div id="weekbar" class="scroll"></div>
 <div id="tabs" class="scroll tabs"><button data-v="rota" class="on">Rota</button><button data-v="today">Today</button><button data-v="me">My week</button><button data-v="now">Who is on</button><button class="mo" data-v="ins" id="tabIns">Insights</button><button data-v="abs">Attendance</button><button data-v="leave">Leave &amp; PH</button><button class="mo" data-v="rep">Reports</button><button class="mo" data-v="staff">Staff</button><button class="mo" data-v="arch">Archive</button></div>
 
-<div id="v-rota" class="view act">
+<div id="v-rota" class="view act"><div id="ny" hidden><b>✦ Happy New Year ✦</b><span>Cheers to the Maison team</span></div>
 <div class="frow"><input id="q" placeholder="Search name"><div id="depts" class="scroll"></div></div>
 <div class="tools mo">
 <select id="mode"><option value="cycle">Tap to change shift</option><option value="paint">Paint</option><option value="swap">Swap</option><option value="abs">Mark absence</option><option value="suggest">Find cover</option><option value="note">Cell note</option></select>
@@ -171,7 +182,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--main);outline
 <div class="card"><h3>Compare two weeks</h3>
 <div class="row">A <select id="cA"></select> B <select id="cB"></select><button id="cmp">Compare</button></div><div id="cmpOut"></div></div>
 <div class="card"><h3>Backup</h3><div class="row"><button id="chPin">Change PIN</button><button id="exp">Export all data</button><button id="imp">Import backup</button><button id="wipe">Erase everything</button><input type="file" id="file" accept=".json" hidden></div>
-<small>Data lives in this browser only. Export a backup now and then (especially before month end).</small></div>
+<small id="backupNote"></small><div id="sizeNote" style="margin-top:6px"></div></div>
 </div>
 
 <dialog id="dlg"><b id="dtitle"></b><div class="types" id="dtypes"></div>
@@ -183,6 +194,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--main);outline
 <dialog id="adlg"><p id="amsg"></p><input id="ain" style="width:100%" hidden><div class="row" style="margin-top:8px"><button id="aok" style="background:var(--main);color:#fff">OK</button><button id="ano">Cancel</button></div></dialog>
 <dialog id="mdlg"><h3>Manager sign-in</h3><input id="mname" placeholder="Your name" style="width:100%"><input id="memail" type="email" placeholder="Email" style="width:100%;margin-top:6px;display:none"><input id="mpin" type="password" inputmode="numeric" placeholder="PIN from manager" style="width:100%;margin-top:6px"><div class="row" style="margin-top:8px"><button id="mok" style="background:var(--main);color:#fff">Sign in</button><button id="mno">Cancel</button></div></dialog>
 <dialog id="pdlg"><b id="ptitle"></b><div class="row" style="margin-top:8px">Date <input type="date" id="pdate"></div><div class="row" style="margin-top:8px"><button id="pok" style="background:var(--main);color:#fff">Use PH day</button><button id="pno">Cancel</button></div></dialog>
+<div id="sparks" aria-hidden="true"></div>
+<div id="tip" hidden><div id="tipText"></div><button id="tipX" aria-label="Close">✕</button></div>
 <div id="toast"></div>
 
 <script>
@@ -199,9 +212,14 @@ const firebaseConfig = {
 window.ROTA_FIREBASE=firebaseConfig;
 </script>
 <script>
-const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);if(k=="rotaDB")warn("store");return true}catch(e){warn("store","⚠ This phone could not save (storage full or blocked). Changes here may be lost when you close the app. Export a backup from the Archive tab.");return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+/* warning banners: warn(id) removes, warn(id,text,download) shows */
+function warn(id,text,file){const box=document.getElementById("warns");if(!box)return;let el=box.querySelector(`[data-w="${id}"]`);if(!text){if(el)el.remove();return}if(!el){el=document.createElement("div");el.className="warnbar";el.dataset.w=id;box.appendChild(el)}
+el.textContent=text+" ";if(file){const b=document.createElement("button");b.textContent="Download the saved copy";b.onclick=()=>{const t=LS.get(file)||FILES_[file];if(t)dl(file+".json",t)};el.appendChild(b)}const x=document.createElement("button");x.textContent="✕";x.title="Dismiss";x.onclick=()=>{el.remove();if(id=="recover")LS.del("rotaRecover")};el.appendChild(x)}
+const FILES_={};
 const ssg=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};let CLOUD_ON=false,cloudEmpty=false,cPend=false,lastAt=0,cTm,cInit=false;let MGR=ssg("rotaMgr")=="1",MGRNAME=ssg("rotaMgrName")||"Manager";
 document.querySelectorAll("dialog").forEach(d=>{if(typeof d.showModal!="function"){d.showModal=()=>d.setAttribute("open","");d.close=()=>d.removeAttribute("open")}});
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1))document.querySelector('meta[name="viewport"]').content+=",maximum-scale=1";
 document.body.dataset.theme=LS.get("rotaTheme")==="dark"?"dark":"light";
 const D=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],H={AM:"7:30am–4:30pm",MID:"12:00–9:00pm",PM:"1:00–10:00pm",OFF:"Day off",LEAVE:"On leave",PH:"Public holiday day"},ORDER=["AM","MID","PM","OFF","LEAVE","PH"];
 const NW=s=>s=="OFF"||s=="LEAVE"||s=="PH";const isWork=s=>s=="AM"||s=="MID"||s=="PM";
@@ -225,20 +243,39 @@ const START="2026-12-07",todayISO=iso(new Date());
 const mk=()=>Object.fromEntries(NAMES.map(n=>[n,ORIG[n]?ORIG[n].split(" "):Array(7).fill("OFF")]));
 const DEF={weeks:{[START]:mk()},abs:{},locked:{},notes:{},cnotes:{},swaps:[],updated:{},skills:{},contract:{},actual:{},base:{},paid:8,unpaidAbs:true,rates:{},
 targets:{SERVICE:{AM:2,MID:0,PM:2},HOSTESS:{AM:1,MID:0,PM:1},CASHIERS:{AM:1,MID:0,PM:1},BARISTAS:{AM:1,MID:0,PM:1},SUPERVISOR:{AM:0,MID:0,PM:0},MANAGER:{AM:0,MID:0,PM:0}}};
-let DB=Object.assign({},DEF,JSON.parse(LS.get("rotaDB")||"{}"));
+const makeDB=x=>Object.assign(JSON.parse(JSON.stringify(DEF)),x);
+const isObj=x=>!!x&&typeof x=="object"&&!Array.isArray(x);
+/* returns why data cannot be used, or "" if it is fine */
+function badData(x){if(!isObj(x))return"it is not rota data";if(!isObj(x.weeks)||!Object.keys(x.weeks).length)return"it has no weeks";
+for(const[w,p]of Object.entries(x.weeks)){if(!/^\d{4}-\d{2}-\d{2}$/.test(w)||!isObj(p))return"a week is damaged";for(const a of Object.values(p))if(!Array.isArray(a)||a.length!=7||!a.every(v=>ORDER.includes(v)))return"a shift is damaged in the week of "+w}
+for(const k of["abs","locked","notes","cnotes","updated","skills","contract","actual","base","rates","targets","entl","phEarn","phPrev","phConf","phSkip","start","hol","last"])if(k in x&&!isObj(x[k]))return"the "+k+" list is damaged";
+for(const k of["abs","phEarn","phConf","base","targets"])if(x[k]&&!Object.values(x[k]).every(isObj))return"the "+k+" list is damaged";
+for(const k of["swaps","former"])if(k in x&&!(Array.isArray(x[k])&&x[k].every(isObj)))return"the "+k+" list is damaged";
+if("staff"in x&&!(Array.isArray(x.staff)&&x.staff.every(r=>Array.isArray(r)&&typeof r[0]=="string"&&Array.isArray(r[1])&&r[1].every(n=>typeof n=="string"))))return"the staff list is damaged";
+return""}
+function parseRota(text){let x;try{x=JSON.parse(text)}catch(e){throw new Error("the file is not readable")}if(isObj(x))Object.keys(x).forEach(k=>{if(x[k]===null)delete x[k]});const why=badData(x);if(why)throw new Error(why);return makeDB(x)}
+const goodJSON=t=>{if(!t)return null;try{parseRota(t);return t}catch(e){return null}};
+let NOSAVE=false;
+let DB=(()=>{const raw=LS.get("rotaDB");if(!raw)return makeDB({});try{return parseRota(raw)}catch(e){
+const key="rotaDamaged_"+Date.now();FILES_[key]=raw;const kept=LS.set(key,raw),base=goodJSON(LS.get("rotaBase"));LS.del("rotaDirty");
+if(!kept)NOSAVE=true;else{LS.set("rotaRecover",key);if(!base){LS.del("rotaBase");LS.del("rotaDB")}}
+if(!kept)warn("recover",`⚠ The rota saved on this phone is damaged (${e.message}). It has not been overwritten. Download it now.`,key);
+return base?parseRota(base):makeDB({})}})();
+{const k=LS.get("rotaRecover");if(k)warn("recover",`⚠ The rota saved on this phone was damaged, so it was set aside and ${LS.get("rotaBase")?"the last shared copy":"a fresh or shared copy"} is shown. The damaged data is kept.`,k)}
 DB.former=DB.former||[];
 function rebuildNames(){NAMES.length=0;NAMES.push(...ROLES.flatMap(r=>r[1]))}
 function fixWeeks(){Object.values(DB.weeks).forEach(w=>NAMES.forEach(n=>{if(!w[n])w[n]=Array(7).fill("OFF")}))}
+const DEFSTAFF=ROLES.map(r=>[r[0],[...r[1]]]);
 function applyStaff(){DB.former=DB.former||[];DB.entl=DB.entl||{};DB.phEarn=DB.phEarn||{};DB.phPrev=DB.phPrev||{};DB.phConf=DB.phConf||{};DB.phSkip=DB.phSkip||{};DB.start=DB.start||{};if(!DB.hol)DB.hol={"2026-12-12":"Jamhuri Day","2026-12-25":"Christmas Day","2026-12-26":"Boxing Day","2027-01-01":"New Year's Day"};if(DB.staff&&DB.staff.length){ROLES.length=0;DB.staff.forEach(x=>ROLES.push([x[0],[...x[1]]]));rebuildNames()}fixWeeks()}
 applyStaff();
 (()=>{const w="2026-11-30",t=DB.weeks[w];if(t&&JSON.stringify(t)==JSON.stringify(mk())&&!Object.keys(DB.abs).some(k=>{const d=k.split("|")[1];return d>=w&&d<="2026-12-06"})){delete DB.weeks[w];delete DB.updated[w];delete DB.locked[w]}})();
-var PHREADY;const save=()=>{if(MGR){DB.last={by:MGRNAME,at:Date.now()};phSync()}save0();if(CLOUD_ON&&MGR)cPush()};const save0=()=>LS.set("rotaDB",JSON.stringify(DB));
+var PHREADY;const save=()=>{if(MGR){DB.last={by:MGRNAME,at:Date.now()};phSync()}save0();if(MGR&&(CLOUD_ON||LS.get("rotaBase")))LS.set("rotaDirty","1");if(CLOUD_ON&&MGR)cPush()};const save0=()=>{if(!NOSAVE)LS.set("rotaDB",JSON.stringify(DB))};
 const realMon=mondayOf(new Date());
 const BOOKED=x=>x=="LEAVE"||x=="PH";
 const copyWeek=(src,keep)=>{const c=JSON.parse(JSON.stringify(src));Object.keys(c).forEach(n=>c[n]=c[n].map(x=>BOOKED(x)?"OFF":x));if(keep)Object.keys(keep).forEach(n=>keep[n].forEach((x,i)=>{if(BOOKED(x)){c[n]=c[n]||Array(7).fill("OFF");c[n][i]=x}}));return c};
-function ensureWeek(w,quiet){if(DB.weeks[w])return;const k=Object.keys(DB.weeks).sort();const src=k.filter(x=>x<w).pop()||k[0];DB.weeks[w]=copyWeek(DB.weeks[src]);DB.updated[w]=todayISO;save();if(!quiet)toast("New week created (copied from "+rangeLabel(src)+")")}
-ensureWeek(realMon,true);Object.keys(DB.weeks).forEach(w=>{if(!DB.updated[w])DB.updated[w]=todayISO});save();
-let cur=realMon,mode="cycle",brush="AM",sel=null,dept="",pend=null,painting=false;
+function ensureWeek(w,quiet,auto){if(DB.weeks[w])return;const k=Object.keys(DB.weeks).sort();const src=k.filter(x=>x<w).pop()||k[0];DB.weeks[w]=copyWeek(DB.weeks[src]);DB.updated[w]=todayISO;(auto?save0:save)();if(!quiet)toast("New week created (copied from "+rangeLabel(src)+")")}
+ensureWeek(realMon,true,true);Object.keys(DB.weeks).forEach(w=>{if(!DB.updated[w])DB.updated[w]=todayISO});save0();
+let cur=realMon,mode="cycle",brush="AM",sel=null,dept="",pend=null,painting=false,painted=false;
 const absKey=(n,d)=>n+"|"+d;
 const shiftOn=(n,date)=>{const w=DB.weeks[mondayOf(pd(date))];return w&&w[n]?w[n][dayIdx(date)]:undefined};
 const isAbs=(n,date)=>DB.abs[absKey(n,date)];
@@ -273,22 +310,22 @@ $("meta").textContent=`${NAMES.length} staff · AM ${c.AM} · MID ${c.MID} · PM
 const bar=$("weekbar"),left=bar.scrollLeft;bar.innerHTML=Object.keys(DB.weeks).sort().map(w=>`<button class="wk ${w==cur?'on':''}" data-w="${w}"><span class="dot" style="background:${themeOf(w).main}"></span>${rangeLabel(w)}</button>`).join("")+`<button class="wk mo" data-add="1" title="Add next week">+</button>`;
 bar.scrollLeft=left;const act=bar.querySelector(".wk.on");if(act&&renderTop.last!==cur){renderTop.last=cur;bar.scrollLeft+=act.getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-act.offsetWidth)/2}
 const n=checks(cur).length+gaps(cur).length;$("tabIns").textContent="Insights"+(n?` (${n})`:"")}
-$("weekbar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.add){if(!MGR)return;const last=Object.keys(DB.weeks).sort().pop();cur=addD(last,7);ensureWeek(cur)}else cur=b.dataset.w;pend=null;renderAll()};
+$("weekbar").onclick=e=>{const b=e.target.closest("button");if(!b)return;hideTip();if(b.dataset.add){if(!MGR)return;const last=Object.keys(DB.weeks).sort().pop();cur=addD(last,7);ensureWeek(cur)}else cur=b.dataset.w;pend=null;renderAll()};
 $("depts").innerHTML=[["","All"],...ROLES.map(r=>[r[0],r[0][0]+r[0].slice(1).toLowerCase()])].map(([v,l])=>`<button class="dep ${v==dept?'on':''}" data-d="${v}">${l}</button>`).join("");
 $("depts").onclick=e=>{const b=e.target.closest("button");if(!b)return;dept=b.dataset.d;$("depts").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.d==dept));filter()};
 /* grid */
 function render(){
 const s=cur,wk=DB.weeks[s];renderTop();
 $("lock").textContent=DB.locked[s]?"Unlock":"Lock";
-document.body.classList.remove("mode-paint");if(mode=="paint")document.body.classList.add("mode-paint");
+document.body.classList.remove("mode-paint");if(mode=="paint"&&MGR)document.body.classList.add("mode-paint");
 const iss=checks(s),im={};iss.forEach(i=>{(im[i.n+"|"+i.d]=im[i.n+"|"+i.d]||[]).push(i.msg)});
 const dr=(mode=="cycle"||mode=="swap"),tcd=Array.from({length:7},(_,i)=>addD(s,i)).indexOf(todayISO);
-let h="<thead><tr><th></th>"+D.map((d,i)=>`<th class="${i==tcd?'tcol':''}${DB.hol[addD(s,i)]?' hol':''}">${d}<small>${fmt(addD(s,i))}</small>${DB.hol[addD(s,i)]?`<small class="ph">★ ${esc(DB.hol[addD(s,i)])}</small>`:""}</th>`).join("")+"</tr></thead><tbody>";
+let h="<thead><tr><th></th>"+D.map((d,i)=>`<th class="${i==tcd?'tcol':''}${DB.hol[addD(s,i)]?' hol':''}" ${DB.hol[addD(s,i)]?`data-hol="${addD(s,i)}"`:""}>${d}<small>${fmt(addD(s,i))}</small>${DB.hol[addD(s,i)]?`<small class="ph">★ ${esc(DB.hol[addD(s,i)])}</small>`:""}</th>`).join("")+"</tr></thead><tbody>";
 ROLES.forEach(([role,ns])=>{h+=`<tr class="secr" data-r="${role}"><td class="secl"><span class="dot" style="background:${RC[role]};margin-right:6px"></span>${role}<span class="cnt">· ${ns.length}</span></td>`+D.map((_,i)=>`<td class="${i==tcd?'tcol':''}"></td>`).join("")+"</tr>";
 ns.forEach(n=>{h+=`<tr data-r="${role}" data-n="${n}"><td class="n" data-nm="${n}">${n}</td>`+wk[n].map((sh,d)=>{const ds=addD(s,d),a=isAbs(n,ds),cn=DB.cnotes[absKey(n,ds)],w=im[n+"|"+d];
 const tt=[a?tn(a.t)+(a.note?": "+a.note:""):"",cn?"Note: "+cn:"",w?w.join("; "):""].filter(Boolean).join(" | ");
 return `<td class="c ${d==tcd?'tcol':''}" data-n="${n}" data-d="${d}" data-s="${sh}" ${dr?'draggable="true"':''}><span class="pill ${sh}${a?(a.t=="LATE"?' late':' ab'):''}${w?' warn':''}${cn?' cn':''}${pend&&pend.n==n&&pend.d==d?' pick':''}" ${tt?`title="${tt.replace(/"/g,"'")}"`:''}>${sh}</span></td>`}).join("")+"</tr>"})});
-h+="</tbody><tfoot>"+["AM","MID","PM"].map(sh=>`<tr><td>${sh} on</td>`+D.map((_,d)=>{let c=0;NAMES.forEach(n=>{if(wk[n][d]==sh&&!isOut(n,addD(s,d)))c++});return `<td class="${d==tcd?'tcol ':''}${c<2&&sh!='MID'?'low':''}">${c}</td>`}).join("")+"</tr>").join("")+"</tfoot>";
+const gp=gaps(s);h+="</tbody><tfoot>"+["AM","MID","PM"].map(sh=>`<tr><td>${sh} on</td>`+D.map((_,d)=>{let c=0;NAMES.forEach(n=>{if(wk[n][d]==sh&&!isOut(n,addD(s,d)))c++});const low=gp.some(g=>g.s==sh&&g.d==d);return `<td class="${d==tcd?'tcol ':''}${low?'low':''}" ${low?`data-low="${sh}|${d}"`:""}>${c}</td>`}).join("")+"</tr>").join("")+"</tfoot>";
 $("t").innerHTML=h;filter()}
 function filter(){const q=$("q").value.toLowerCase();
 $("t").querySelectorAll("tbody tr").forEach(tr=>{const sec=tr.classList.contains("secr");let ok=(!dept||tr.dataset.r==dept);if(!sec&&q&&!tr.dataset.n.toLowerCase().includes(q))ok=false;tr.style.display=ok?"":"none";tr.classList.toggle("hl",!sec&&sel==tr.dataset.n)})}
@@ -296,18 +333,23 @@ $("q").oninput=filter;
 const blocked=()=>{if(!MGR){toast("Manager PIN needed to edit");return true}if(DB.locked[cur]){toast("Week is locked – unlock to edit shifts");return true}return false};
 function doSwap(a,b){if(blocked())return;if(a.n==b.n&&a.d==b.d)return;push();const w=DB.weeks[cur],sa=w[a.n][a.d],sb=w[b.n][b.d];w[a.n][a.d]=sb;w[b.n][b.d]=sa;
 DB.swaps.push({date:addD(cur,a.d),txt:`SWAP: ${a.n} ${D[a.d]} ${sa} ⇄ ${b.n} ${D[b.d]} ${sb}`});save();renderAll();toast(`Swapped ${a.n} ⇄ ${b.n}`+phOver([a.n,b.n]))}
-$("t").addEventListener("click",async e=>{const c=e.target.closest("td");if(!c)return;
-if(c.classList.contains("n")){const n=c.dataset.nm;sel=n;showInfo(n);filter();return}
-if(!c.classList.contains("c")||mode=="paint")return;const n=c.dataset.n,d=+c.dataset.d,ds=addD(cur,d);
-if(mode=="cycle"){if(blocked())return;push();const nx=ORDER[(ORDER.indexOf(DB.weeks[cur][n][d])+1)%ORDER.length];DB.weeks[cur][n][d]=nx;save();renderAll();toast(`${n} · ${D[d]} → ${nx} (${H[nx]})`+(nx=="PH"?phOver([n]):""))}
-else if(mode=="abs"){if(NW(DB.weeks[cur][n][d])){toast("That day is "+DB.weeks[cur][n][d]+" – pick a working shift to mark absent");return}openDlg(n,ds)}
-else if(mode=="swap"){if(!pend){pend={n,d};render();toast("Now tap the shift to swap with")}else{const a=pend;pend=null;doSwap(a,{n,d})}}
+$("t").addEventListener("click",async e=>{const low=e.target.closest("td[data-low]");if(low){if(MGR){const[sh,d]=low.dataset.low.split("|");showTip(`<b>${sh} · ${D[d]} ${fmt(addD(cur,+d))}</b><br>`+gaps(cur).filter(g=>g.s==sh&&g.d==d).map(g=>`${g.r}: ${g.have} of ${g.need} needed`).join("<br>"))}return}
+const hd=e.target.closest("th[data-hol]");if(hd){showTip(`★ <b>${esc(DB.hol[hd.dataset.hol])}</b> · ${longD(hd.dataset.hol)}`);return}
+const c=e.target.closest("td");if(!c)return;
+if(c.classList.contains("n")){const n=c.dataset.nm;sel=n;showInfo(n);filter();$("info").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+if(!c.classList.contains("c"))return;const n=c.dataset.n,d=+c.dataset.d,ds=addD(cur,d);
+if(!MGR){showCell(n,ds,true);return}
+if(mode=="paint"){showCell(n,ds);return}
+if(mode=="cycle"){if(blocked())return;push();const nx=ORDER[(ORDER.indexOf(DB.weeks[cur][n][d])+1)%ORDER.length];DB.weeks[cur][n][d]=nx;save();renderAll();toast(`${n} · ${D[d]} → ${nx} (${H[nx]})`+(nx=="PH"?phOver([n]):""));showCell(n,ds)}
+else if(mode=="abs"){hideTip();if(NW(DB.weeks[cur][n][d])){toast("That day is "+DB.weeks[cur][n][d]+" – pick a working shift to mark absent");return}openDlg(n,ds)}
+else if(mode=="swap"){showCell(n,ds);if(!pend){pend={n,d};render();toast("Now tap the shift to swap with")}else{const a=pend;pend=null;doSwap(a,{n,d})}}
 else if(mode=="suggest")openCover(n,ds);
 else if(mode=="note"){const v=await askText(`Note for ${n} on ${D[d]} ${fmt(ds)} (leave empty to clear):`,DB.cnotes[absKey(n,ds)]||"");if(v===null)return;push();if(v.trim())DB.cnotes[absKey(n,ds)]=v.trim();else delete DB.cnotes[absKey(n,ds)];save();renderAll()}});
-function paintCell(c){if(!c||!c.classList||!c.classList.contains("c")||DB.locked[cur])return;const{n,d}=c.dataset;if(DB.weeks[cur][n][d]==brush)return;DB.weeks[cur][n][+d]=brush;c.dataset.s=brush;const p=c.firstChild;p.className=p.className.replace(/\b(AM|MID|PM|OFF|LEAVE|PH)\b/,brush);p.textContent=brush}
-$("t").addEventListener("pointerdown",e=>{if(mode!="paint")return;const c=e.target.closest("td.c");if(!c)return;if(blocked())return;push();painting=true;paintCell(c)});
+function paintCell(c){if(!c||!c.classList||!c.classList.contains("c")||DB.locked[cur])return;const{n,d}=c.dataset;if(DB.weeks[cur][n][d]==brush)return;if(!painted){push();painted=true}DB.weeks[cur][n][+d]=brush;c.dataset.s=brush;const p=c.firstChild;p.className=p.className.replace(/\b(AM|MID|PM|OFF|LEAVE|PH)\b/,brush);p.textContent=brush}
+$("t").addEventListener("pointerdown",e=>{if(mode!="paint")return;const c=e.target.closest("td.c");if(!c)return;if(blocked())return;painted=false;painting=true;paintCell(c)});
 $("t").addEventListener("pointermove",e=>{if(!painting)return;const el=document.elementFromPoint(e.clientX,e.clientY);paintCell(el&&el.closest?el.closest("td.c"):null)});
-window.addEventListener("pointerup",()=>{if(painting){painting=false;save();renderAll();if(brush=="PH"){const m=phOver(NAMES);if(m)toast(m.slice(3))}}});
+function endPaint(){if(!painting)return;painting=false;if(!painted)return;save();renderAll();if(brush=="PH"){const m=phOver(NAMES);if(m)toast(m.slice(3))}}
+["pointerup","pointercancel"].forEach(t=>window.addEventListener(t,endPaint));
 function drawBrushes(){$("brushes").style.display=mode=="paint"?"inline":"none";$("brushes").innerHTML=ORDER.map(o=>`<button class="pill ${o}" data-b="${o}" style="display:inline-block;padding:3px 10px;${o==brush?'outline:2px solid var(--ink)':''}">${o}</button>`).join(" ")}
 $("brushes").onclick=e=>{const b=e.target.closest("button");if(b){brush=b.dataset.b;drawBrushes()}};
 $("mode").onchange=()=>{mode=$("mode").value;pend=null;drawBrushes();render();toast({cycle:"Tap a shift to change it, or drag one onto another to swap.",paint:"Pick a shift, then tap or drag across cells.",swap:"Tap two shifts to swap them.",abs:"Tap a working shift to record an absence.",suggest:"Tap a shift to find cover from people who are off.",note:"Tap a shift to add a note."}[mode])};
@@ -316,9 +358,17 @@ $("t").addEventListener("dragstart",e=>{const c=e.target.closest("td.c");if(!c)r
 $("t").addEventListener("dragover",e=>{const c=e.target.closest("td.c");if(c){e.preventDefault();$("t").querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));c.classList.add("dragover")}});
 $("t").addEventListener("drop",e=>{const c=e.target.closest("td.c");if(!c||!dragSrc)return;e.preventDefault();const a=dragSrc;dragSrc=null;doSwap(a,{n:c.dataset.n,d:+c.dataset.d})});
 $("t").addEventListener("dragend",()=>$("t").querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover")));
+/* notes, warnings and absence for one cell, shown on tap (phones cannot show hover text) */
+function cellInfo(n,ds){const w=mondayOf(pd(ds)),d=dayIdx(ds),a=isAbs(n,ds);return{a,note:DB.cnotes[absKey(n,ds)],warns:checks(w).filter(i=>i.n==n&&i.d==d).map(i=>i.msg)}}
+const cellLines=(n,ds)=>{const{a,note,warns}=cellInfo(n,ds);return[a?`${tn(a.t)}${MGR&&a.note?": "+esc(a.note):""}`:"",note?"📝 "+esc(note):"",...warns.map(x=>"⚠ "+esc(x))].filter(Boolean)};
+let tipCell=null;
+function showTip(html){tipCell=null;$("tipText").innerHTML=html;$("tip").hidden=false}
+function hideTip(){tipCell=null;$("tip").hidden=true}
+function refreshTip(){if($("tip").hidden)return;const t=tipCell;if(t&&mondayOf(pd(t.ds))==cur&&DB.weeks[cur][t.n])showCell(t.n,t.ds,t.always);else hideTip()}
+function showCell(n,ds,always){const L=cellLines(n,ds);if(!L.length&&!always)return hideTip();const sh=shiftOn(n,ds);applyTimes(cur);showTip(`<b>${esc(n)}</b> · ${fmt(ds,{weekday:"short",day:"numeric",month:"short"})} · ${sh} <small>${H[sh]}</small>${L.map(x=>"<br>"+x).join("")}`);tipCell={n,ds,always}}
 function showInfo(n){const w=DB.weeks[cur][n],wkd=w.filter(s=>!NW(s)).length;
 const ab=w.map((_,i)=>isAbs(n,addD(cur,i))?`${D[i]}: ${tn(isAbs(n,addD(cur,i)).t)}`:null).filter(Boolean);
-$("info").innerHTML=`<b>${n}</b> (${roleOf(n)}) — ${wkd} working days, ${7-wkd} off, on leave or PH<br>`+w.map((s,i)=>`${D[i]} ${s}`).join(" · ")+(ab.length?`<br>Absences: ${ab.join(", ")}`:"")+skillHTML(n)}
+$("info").innerHTML=`<b>${n}</b> (${roleOf(n)}) — ${wkd} working days, ${7-wkd} off, on leave or PH<br>`+w.map((s,i)=>`${D[i]} ${s}`).join(" · ")+(ab.length?`<br>Absences: ${ab.join(", ")}`:"")+w.map((_,i)=>{const x=cellInfo(n,addD(cur,i));return[x.note?`<br>📝 ${D[i]}: ${esc(x.note)}`:"",...x.warns.map(m=>`<br>⚠ ${esc(m)}`)].join("")}).join("")+(MGR?skillHTML(n):"")}
 $("lock").onclick=()=>{DB.locked[cur]=!DB.locked[cur];save();renderAll();toast(DB.locked[cur]?"Week locked":"Week unlocked")};
 $("copyNext").onclick=async()=>{if(!MGR)return;const from=cur,t=addD(from,7),no=()=>{if(DB.locked[t])toast("Next week is locked. Unlock it first.");return DB.locked[t]};if(no())return;if(DB.weeks[t]&&!(await ask("Next week already exists. Overwrite its shifts with this week's? Leave and PH days booked there are kept.")))return;if(no())return;push();DB.weeks[t]=copyWeek(DB.weeks[from],DB.weeks[t]);DB.updated[t]=todayISO;save();toast("Copied to "+rangeLabel(t));renderAll()};
 $("dark").onclick=()=>{const t=document.body.dataset.theme=="light"?"dark":"light";document.body.dataset.theme=t;LS.set("rotaTheme",t)};
@@ -364,7 +414,7 @@ L.forEach(({w,d,date})=>NAMES.forEach(n=>{const sh=DB.weeks[w][n]&&DB.weeks[w][n
 const avg=k=>NAMES.reduce((a,n)=>a+st[n][k],0)/NAMES.length,aPM=avg("PM"),aWE=avg("we"),mx=Math.max(1,...NAMES.map(n=>Math.max(st[n].PM,st[n].we)));
 $("fair").innerHTML=`<tr><th>Name</th><th>AM</th><th>MID</th><th>PM</th><th>Wknd</th><th>Off</th><th>Leave</th><th>PH</th><th>Abs</th><th>PM / weekend</th></tr>`+NAMES.map(n=>{const x=st[n],hiPM=x.PM>aPM+1.5,hiWE=x.we>aWE+1;return `<tr><td><b>${n}</b></td><td>${x.AM}</td><td>${x.MID}</td><td class="${hiPM?'neg':''}">${x.PM}${hiPM?" ▲":""}</td><td class="${hiWE?'neg':''}">${x.we}${hiWE?" ▲":""}</td><td>${x.OFF}</td><td>${x.LEAVE||"–"}</td><td>${x.PH||"–"}</td><td>${x.abs||"–"}</td><td style="text-align:left"><span class="bar" style="width:${x.PM/mx*60}px"></span><br><span class="bar b2" style="width:${x.we/mx*60}px"></span></td></tr>`}).join("")+`<tr><td colspan="10"><small>▲ = well above the team average. Dark bar = PM shifts, light bar = weekend shifts.</small></td></tr>`;
 }
-$("tgt").addEventListener("input",e=>{const{r,s}=e.target.dataset;if(!r)return;DB.targets[r][s]=Math.max(0,+e.target.value||0);save();renderTop();render();$("gaps").innerHTML=gapHTML()});
+$("tgt").addEventListener("input",e=>{const{r,s}=e.target.dataset;if(!r)return;(DB.targets[r]=DB.targets[r]||{})[s]=Math.max(0,+e.target.value||0);save();renderTop();render();$("gaps").innerHTML=gapHTML()});
 $("scope").onchange=renderIns;
 /* ===== Monthly pay (salaries stay on this device) ===== */
 const salaries=()=>{try{return JSON.parse(LS.get("rotaPay"))||{}}catch(e){return{}}};
@@ -421,7 +471,12 @@ $("log").onclick=async e=>{if(!MGR)return;const k=e.target.dataset.del;if(k&&awa
 $("mon").oninput=renderAbs;
 /* archive */
 const absIn=w=>Object.keys(DB.abs).filter(k=>{const d=k.split("|")[1];return d>=w&&d<=addD(w,6)}).length;
-function renderArch(){const ks=Object.keys(DB.weeks).sort().reverse();
+/* all data is one Firestore document, limit 1 MiB */
+const LIMIT=1048576;
+function dataSize(){const bytes=x=>new Blob([JSON.stringify(x)]).size,all=bytes(DB),n=Object.keys(DB.weeks).length,fixed=bytes({...DB,weeks:{},base:{},abs:{},cnotes:{},notes:{},swaps:[],updated:{},phEarn:{},phPrev:{}}),per=Math.max(1,Math.round((all-fixed)/n));return{all,per,n,pct:all/LIMIT*100,left:Math.max(0,Math.floor((LIMIT-all)/per))}}
+function sizeWarn(){if(!MGR)return warn("size");const z=dataSize();if(z.pct<70)return warn("size");warn("size",`⚠ Rota data is ${Math.round(z.pct)}% of the ${z.pct>=90?"limit and saving will soon fail":"1 MB limit"} (about ${z.left} weeks left). Export a backup and ask for the storage to be restructured.`)}
+function renderArch(){$("backupNote").textContent=CLOUD_ON?"The rota is shared live online and a copy is kept on this phone. Salaries stay on this phone only. Export a backup now and then (especially before month end).":"Data lives in this browser only. Export a backup now and then (especially before month end).";
+const z=dataSize(),kb=x=>(x/1024).toFixed(1)+" KB";$("sizeNote").innerHTML=`<small>Storage: <b class="${z.pct>=70?"neg":""}">${kb(z.all)}</b> of 1,024 KB (${z.pct.toFixed(1)}%). About ${kb(z.per)} per saved week (${z.n} saved), so room for roughly ${z.left} more weeks.</small>`;const ks=Object.keys(DB.weeks).sort().reverse();
 $("weeks").innerHTML=`<tr><th>Week</th><th>Shifts</th><th>Absences</th><th>Warnings</th><th></th></tr>`+ks.map(w=>{const wk=DB.weeks[w],sh=NAMES.reduce((a,n)=>a+wk[n].filter(s=>!NW(s)).length,0);
 return `<tr><td><span class="dot" style="background:${themeOf(w).main}"></span> ${rangeLabel(w)}${DB.locked[w]?" (locked)":""}${w==cur?" ◀":""}</td><td>${sh}</td><td>${absIn(w)}</td><td>${checks(w).length+gaps(w).length}</td><td><button data-go="${w}">Open</button> <button data-rm="${w}">Delete</button></td></tr>`}).join("");
 const opts=ks.map(w=>`<option value="${w}">${rangeLabel(w)}</option>`).join(""),a=$("cA").value,b=$("cB").value;$("cA").innerHTML=opts;$("cB").innerHTML=opts;$("cA").value=a&&DB.weeks[a]?a:(ks[1]||ks[0]);$("cB").value=b&&DB.weeks[b]?b:ks[0]}
@@ -435,8 +490,15 @@ h+=`</table></div><h4>Daily coverage (A → B)</h4><div class="wrap"><table clas
 $("cmpOut").innerHTML=`<p><b>${diff}</b> shift changes · absences: <b>${absIn(A)}</b> in A vs <b>${absIn(B)}</b> in B · warnings: <b>${checks(A).length}</b> vs <b>${checks(B).length}</b></p>`+h};
 $("exp").onclick=()=>dl("rota_backup_"+todayISO+".json",JSON.stringify(DB),"application/json");
 $("imp").onclick=()=>$("file").click();
-$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.weeks)throw 0;DB=Object.assign({},DEF,x);applyStaff();save();ensureWeek(realMon,true);cur=realMon;renderAll();toast("Backup restored")}catch(err){toast("Invalid backup file")}};r.readAsText(f)};
-$("wipe").onclick=async()=>{if(await ask("Erase ALL rota data in this browser? Export a backup first!")&&await ask("Really erase everything?")){LS.del("rotaDB");location.reload()}};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{e.target.value="";let x;try{x=parseRota(r.result)}catch(err){warn("import",`⚠ Backup not restored: ${err.message}. Your current rota is unchanged.`);return toast("Invalid backup file")}
+const old=JSON.stringify(DB);FILES_.rotaBeforeImport=old;LS.set("rotaBeforeImport",old);warn("import","Backup restored. The rota you had before is kept.","rotaBeforeImport");
+DB=x;NOSAVE=false;imported=true;U=[];R=[];applyStaff();save();ensureWeek(realMon,true);cur=realMon;renderAll();toast("Backup restored")};r.readAsText(f)};
+/* ---- erase: everything this app keeps on this phone ---- */
+$("wipe").onclick=async()=>{const unsent=LS.get("rotaDirty")=="1";
+if(!(await ask("Erase from THIS phone: shifts, weeks, absences, leave and PH days, staff list, holidays, notes, salaries, manager PIN, saved manager name and email, theme, saved copies"+(unsent?" and changes NOT yet sent to the shared rota":"")+". You will be signed out. "+(CLOUD_ON?"The shared online rota is NOT deleted and will load again.":"This cannot be undone, so export a backup first!"))))return;
+if(!(await ask("Really erase everything listed?")))return;
+clearTimeout(cTm);clearTimeout(retryTm);if(CLOUD_ON)try{await CLOUD.logout()}catch(e){}
+try{Object.keys(localStorage).filter(k=>k.startsWith("rota")).forEach(LS.del);sessionStorage.removeItem("rotaMgr");sessionStorage.removeItem("rotaMgrName")}catch(e){}location.reload()};
 $("copyPrev").onclick=()=>{const s=addD(cur,-7);if(!DB.weeks[s])return toast("No previous week saved");if(blocked())return;push();DB.weeks[cur]=copyWeek(DB.weeks[s],DB.weeks[cur]);save();renderAll();toast("Copied from "+rangeLabel(s)+" · tap ↶ to undo")};
 const SKILLS=["Trainer","Cashier-trained","Barista-trained","Keyholder"],SKILL_FOR={CASHIERS:"Cashier-trained",BARISTAS:"Barista-trained"};
 const skillHTML=n=>"<br><small>Skills (tap to toggle):</small> "+SKILLS.map(s=>{const on=(DB.skills[n]||[]).includes(s);return `<button class="chip" data-sk="${s}" data-n="${n}" style="background:${on?'var(--main)':'var(--chip)'};color:${on?'#fff':'var(--ink)'};cursor:pointer">${s}</button>`}).join("");
@@ -445,7 +507,8 @@ $("info").addEventListener("click",e=>{if(!MGR)return;const b=e.target.closest("
 const VIEWS=["rota","today","me","now","ins","abs","leave","rep","staff","arch"];
 function show(v){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));VIEWS.forEach(x=>$("v-"+x).classList.toggle("act",x==v));renderAll()}
 window.show=show;
-$("tabs").onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+$("tabs").onclick=e=>{if(e.target.dataset.v){hideTip();show(e.target.dataset.v)}};
+$("tipX").onclick=hideTip;
 const MIN={AM:[450,990],MID:[720,1260],PM:[780,1320]};let meN=null,nDate=todayISO,nT=null;
 const wkOf=d=>DB.weeks[mondayOf(pd(d))],di=d=>(pd(d).getDay()+6)%7,zHm=m=>{const h=Math.floor(m/60);return (h%12||12)+":"+String(m%60).padStart(2,"0")+(h>=12?"pm":"am")},zPad=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
 const zChips=l=>l.length?l.map(n=>`<span class="nm">${n}</span>`).join(""):"<small>–</small>";
@@ -453,12 +516,12 @@ const zMt=n=>`Hi ${n}, your shifts for ${rangeLabel(cur)}:\n`+DB.weeks[cur][n].m
 function renderMe(){if(meN&&!NAMES.includes(meN))meN=null;if(!meN){const m=LS.get("rotaMe");if(NAMES.includes(m))meN=m}
 $("meNames").innerHTML=NAMES.map(n=>`<button class="dep ${n==meN?"on":""}" data-n="${n}">${n}</button>`).join("");
 if(!meN){$("meCard").innerHTML="Tap your name to see your week.";return}
-$("meCard").innerHTML=`<h3>${meN} <small>${roleOf(meN)} · ${rangeLabel(cur)}</small></h3>`+DB.weeks[cur][meN].map((x,i)=>{const d=addD(cur,i),a=isAbs(meN,d);return `<div class="issue"><b>${D[i]} ${fmt(d)}${d==todayISO?" (today)":""}</b> <span class="pill ${x}" style="display:inline-block;padding:2px 12px;margin-left:6px">${x}</span> <small>${H[x]}${a?(a.t=="LATE"?" · late":" · absent"):""}</small>${DB.hol[d]?`<small style="color:var(--acc)"> ★ ${esc(DB.hol[d])}</small>`:""}</div>`}).join("")+'<div style="margin-top:8px"><button id="meCopy">Copy my week as text</button></div>'}
+$("meCard").innerHTML=(isNewYear()?`<div id="nyMe"><b>🎉 Happy New Year, ${esc(meN)}!</b><span>Thank you for this year.</span></div>`:"")+`<h3>${meN} <small>${roleOf(meN)} · ${rangeLabel(cur)}</small></h3>`+DB.weeks[cur][meN].map((x,i)=>{const d=addD(cur,i),a=isAbs(meN,d);return `<div class="issue"><b>${D[i]} ${fmt(d)}${d==todayISO?" (today)":""}</b> <span class="pill ${x}" style="display:inline-block;padding:2px 12px;margin-left:6px">${x}</span> <small>${H[x]}${a?(a.t=="LATE"?" · late":" · absent"):""}</small>${DB.hol[d]?`<small style="color:var(--acc)"> ★ ${esc(DB.hol[d])}</small>`:""}${cellLines(meN,d).filter(l=>/^(📝|⚠)/.test(l)).map(l=>`<br><small>${l}</small>`).join("")}</div>`}).join("")+'<div style="margin-top:8px"><button id="meCopy">Copy my week as text</button></div>'}
 function renderNow(){withT(mondayOf(pd(nDate)),renderNow0)}
 function renderNow0(){if(nT===null)nT=nowMin();$("ndate").value=nDate;$("ntime").value=zPad(nT);const w=wkOf(nDate),i=di(nDate);
 if(!w){$("nowOn").textContent="No rota saved for this date.";return}
 const ab=n=>isOut(n,nDate),on=x=>NAMES.filter(n=>w[n][i]==x&&!ab(n)&&nT>=MIN[x][0]&&nT<MIN[x][1]),g=["AM","MID","PM"].map(x=>[x,on(x)]),tot=g.reduce((a,[,l])=>a+l.length,0),nx=["AM","MID","PM"].find(x=>MIN[x][0]>nT),off=NAMES.filter(n=>NW(w[n][i])),abs=NAMES.filter(n=>!NW(w[n][i])&&ab(n));
-$("nowOn").innerHTML=`<h3>${tot} on shift at ${zHm(nT)} · ${D[i]} ${fmt(nDate)}</h3>`+g.filter(([,l])=>l.length).map(([x,l])=>`<h4>${x} · ${H[x]} (${l.length})</h4>`+zChips(l)).join("")+(tot?"":"<p>Nobody is on shift at this time.</p>")+(nx?`<h4>Next · ${nx} starts ${zHm(MIN[nx][0])}</h4>`+zChips(NAMES.filter(n=>w[n][i]==nx&&!ab(n))):"")+(abs.length?`<h4>Absent (${abs.length})</h4>`+zChips(abs):"")+`<h4>Off (${off.length})</h4>`+zChips(off)}
+$("nowOn").innerHTML=`<h3>${tot} on shift at ${zHm(nT)} · ${D[i]} ${fmt(nDate)}</h3>`+g.filter(([,l])=>l.length).map(([x,l])=>`<h4>${x} · ${H[x]} (${l.length})</h4>`+zChips(l)).join("")+(tot?"":"<p>Nobody is on shift at this time.</p>")+(nx?`<h4>Next · ${nx} starts ${zHm(MIN[nx][0])}</h4>`+zChips(NAMES.filter(n=>w[n][i]==nx&&!ab(n))):"")+(abs.length?`<h4>Absent (${abs.length})</h4>`+zChips(abs):"")+`<h4>Off (${off.length})</h4>`+zChips(off)+(nt=>nt.length?"<h4>Notes</h4>"+nt.map(n=>`<div class="issue"><b>${esc(n)}</b> · ${esc(DB.cnotes[absKey(n,nDate)])}</div>`).join(""):"")(NAMES.filter(n=>DB.cnotes[absKey(n,nDate)]))}
 function renderDayCols(){withT(mondayOf(pd($("tdate").value||todayISO)),renderDayCols0)}
 function renderDayCols0(){const d=$("tdate").value||todayISO,w=wkOf(d);if(!w){$("dayCols").innerHTML="";return}const i=di(d);
 $("dayCols").innerHTML="<h3>By shift"+(DB.hol[d]?` <small>★ ${esc(DB.hol[d])}</small>`:"")+"</h3>"+["AM","MID","PM"].map(x=>{const l=NAMES.filter(n=>w[n][i]==x&&!isOut(n,d));return `<h4>${x} · ${H[x]} (${l.length})</h4>`+zChips(l)}).join("")}
@@ -476,11 +539,53 @@ function applyTimes(w){const t=w>=NEWFROM?TIMES.nw:TIMES.old;["AM","MID","PM"].f
 const withT=(w,f)=>{applyTimes(w);try{f()}finally{applyTimes(cur)}};
 const hashPin=async p=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("maison"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return"p:"+p}};
 async function pinAsk(m){const i=$("ain");i.type="password";i.inputMode="numeric";try{return await askText(m,"")}finally{i.type="text"}}
-function applyMgr(){if(!MGR&&$("payTbl"))$("rates").innerHTML=$("payTbl").innerHTML="";document.body.classList.toggle("mgr",MGR);$("mgrBtn").textContent=MGR?"🔓 "+MGRNAME:"🔒 Manager";const l=DB.last;$("lastEd").textContent=(l?"Last edited by "+l.by+" · "+new Date(l.at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"")+(CLOUD_ON?(l?" · ":"")+"shared live":(l?" · ":"")+"this device only");if(!MGR&&document.querySelector("#tabs .on.mo"))document.querySelector('#tabs [data-v="rota"]').click()}
+function applyMgr(){if(!MGR&&$("payTbl"))$("rates").innerHTML=$("payTbl").innerHTML="";document.body.classList.toggle("mgr",MGR);$("mgrBtn").textContent=MGR?"🔓 "+MGRNAME:"🔒 Manager";const l=DB.last;$("lastEd").textContent=(l?"Last edited by "+l.by+" · "+new Date(l.at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"")+(CLOUD_ON?(l?" · ":"")+"shared live":(l?" · ":"")+"this device only");syncNote();if(!MGR&&document.querySelector("#tabs .on.mo"))document.querySelector('#tabs [data-v="rota"]').click()}
 const zOn=nm=>{MGR=true;MGRNAME=nm;LS.set("rotaMgrName",nm);try{sessionStorage.setItem("rotaMgr","1");sessionStorage.setItem("rotaMgrName",nm)}catch(e){}applyMgr();renderAll();toast("Manager mode on")};
 const newPin=async()=>{const a=await pinAsk("Choose a manager PIN (4–8 digits)");if(a===null)return false;if(!/^\d{4,8}$/.test(a)){toast("PIN must be 4–8 digits");return false}const b=await pinAsk("Enter the PIN again");if(b!==a){toast("PINs didn't match");return false}LS.set("rotaPin",await hashPin(a));return true};
 function loginDlg(){return new Promise(res=>{const d=$("mdlg");$("mname").value=LS.get("rotaMgrName")||"";$("memail").style.display=CLOUD_ON?"":"none";$("memail").value=LS.get("rotaMgrEmail")||"";$("mpin").placeholder=CLOUD_ON?"Password":"PIN from manager";$("mpin").value="";let done=0;const fin=v=>{if(done)return;done=1;d.close();res(v)};$("mok").onclick=()=>fin({n:$("mname").value.trim(),e:$("memail").value.trim(),p:$("mpin").value});$("mno").onclick=()=>fin(null);d.oncancel=()=>fin(null);d.showModal()})}
-function cPush(now){clearTimeout(cTm);cPend=true;cTm=setTimeout(async()=>{try{lastAt=Date.now();await CLOUD.push(JSON.stringify(DB),MGRNAME,lastAt);cloudEmpty=false}catch(e){toast("Couldn't save to the shared rota. Check you're signed in.")}cPend=false},now?0:700)}
+/* ===== Sync: combine managers' changes instead of overwriting ===== */
+const dirty=()=>LS.get("rotaDirty")=="1";
+const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
+const same=(a,b)=>canon(a)===canon(b);
+/* b = last shared copy, l = this device, r = shared copy now */
+function m3(b,l,r){if(same(l,b))return r;if(same(r,b)||same(l,r))return l;
+if(isObj(l)&&isObj(r)){const o={},bb=isObj(b)?b:{};new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{const v=m3(bb[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
+if([b,l,r].every(Array.isArray)&&l.length==r.length&&l.length==b.length&&l.every(x=>typeof x!="object"))return l.map((x,i)=>x===b[i]?r[i]:x);
+return l}
+const mList=(b=[],l=[],r=[])=>{const has=(a,x)=>a.some(y=>same(x,y));return[...r.filter(x=>!(has(b,x)&&!has(l,x))),...l.filter(x=>!has(b,x)&&!has(r,x))]};
+function mergeDB(b,l,r){b=JSON.parse(JSON.stringify(b));b.weeks=b.weeks||{};
+Object.keys(l.weeks).filter(w=>!b.weeks[w]&&r.weeks[w]).sort().forEach(w=>{const src=Object.keys(b.weeks).filter(k=>k<w).sort().pop();if(src)b.weeks[w]=copyWeek(b.weeks[src])});
+const o=m3(b,l,r);
+if(l.swaps||r.swaps)o.swaps=mList(b.swaps,l.swaps,r.swaps);
+if(l.former||r.former)o.former=mList(b.former,l.former,r.former);
+if(l.staff&&r.staff){const base=b.staff||DEFSTAFF,names=(x,role)=>(x.find(y=>y[0]==role)||[role,[]])[1];o.staff=[...new Set([...r.staff,...l.staff].map(x=>x[0]))].map(role=>[role,mList(names(base,role),names(l.staff,role),names(r.staff,role))])}
+return o}
+let busy=false,again=false,held=false,retryTm,imported=false;
+function keepShared(text){const ok=LS.set("rotaDamagedShared",text);FILES_.rotaDamagedShared=text;warn("shared","⚠ The shared online rota is damaged, so it was not loaded. This phone keeps its own copy, and a copy of the damaged data is saved.","rotaDamagedShared");return ok}
+function syncNote(){let el=$("sync");if(!el){el=document.createElement("b");el.id="sync";$("lastEd").appendChild(el)}
+el.textContent=dirty()?(!MGR?" · ⚠ Unsent changes: sign in as manager":(busy||cPend)&&navigator.onLine?" · ⏳ Saving…":" · ⚠ Not synced yet"):MGR&&CLOUD_ON?" · ✓ Saved":""}
+function adopt(json){DB=parseRota(json);NOSAVE=false;save0();applyStaff();const k=Object.keys(DB.weeks).sort();U=[];R=[];
+if(!DB.weeks[realMon]&&k.length)ensureWeek(realMon,true,true);if(!DB.weeks[cur])cur=k.filter(x=>x<=realMon).pop()||k[0];
+renderShared()}
+/* a shared update must not redraw the box someone is typing in: wait until they leave it */
+const typingNow=()=>{const f=document.activeElement;return !!f&&!!f.matches&&f.matches("#dn,#stName,#stStart,#stRole,input[data-r],input[data-rate],input[data-en]")};
+let waitRender=false;function renderShared(){if(typingNow()){waitRender=true;return}waitRender=false;renderAll()}
+document.addEventListener("focusout",()=>{if(waitRender)setTimeout(()=>{if(waitRender)renderShared()},400)});
+function cPush(now){clearTimeout(cTm);cPend=true;cTm=setTimeout(flush,now?0:700);syncNote()}
+async function flush(){if(busy){again=true;return}if(!CLOUD_ON||!CLOUD.user()){cPend=false;syncNote();return}
+busy=true;again=false;clearTimeout(retryTm);const sent=JSON.stringify(DB);let ok=false;syncNote();
+try{lastAt=Date.now();const out=await CLOUD.txn(remote=>{if(!remote)return sent;const b=goodJSON(LS.get("rotaBase"));if(!goodJSON(remote)){if(!keepShared(remote)||!(b||imported))throw new Error("shared rota damaged");return sent}return b?JSON.stringify(mergeDB(JSON.parse(b),JSON.parse(sent),JSON.parse(remote))):remote},MGRNAME,lastAt);
+ok=true;cloudEmpty=false;imported=false;LS.set("rotaBase",out);
+if(JSON.stringify(DB)==sent){LS.set("rotaDirty","0");if(!same(JSON.parse(out),JSON.parse(sent)))adopt(out)}
+else{adopt(JSON.stringify(mergeDB(JSON.parse(sent),DB,JSON.parse(out))));LS.set("rotaDirty","1");again=true}}
+catch(e){LS.set("rotaDirty","1");toast("Not synced yet. It will retry.");retryTm=setTimeout(()=>cPush(true),30000)}
+busy=false;cPend=false;if(ok&&(again||held)){held=false;cPush(true)}syncNote()}
+function incoming(d){if(d.at===lastAt)return;if(cPend||busy){held=true;return}
+if(!goodJSON(d.json)){keepShared(d.json);return}warn("shared");
+const b=goodJSON(LS.get("rotaBase"));
+if(dirty()&&b){const merged=JSON.stringify(mergeDB(JSON.parse(b),DB,JSON.parse(d.json)));LS.set("rotaBase",d.json);adopt(merged);cPush()}
+else{LS.set("rotaBase",d.json);LS.set("rotaDirty","0");adopt(d.json)}syncNote()}
+["online","offline"].forEach(t=>addEventListener(t,()=>{if(t=="online"&&dirty()&&CLOUD_ON)cPush(true);else syncNote()}));
 $("mgrBtn").onclick=async()=>{if(MGR){MGR=false;try{sessionStorage.removeItem("rotaMgr")}catch(e){}if(CLOUD_ON)try{await CLOUD.logout()}catch(e){}applyMgr();renderAll();toast("Signed out");return}
 if(CLOUD_ON){const u=CLOUD.user();if(u){zOn(LS.get("rotaMgrName")||(u.email||"Manager").split("@")[0]);if(cloudEmpty)cPush(true);return}
 const r=await loginDlg();if(!r)return;if(!r.n||!r.e||!r.p)return toast("Enter name, email and password");
@@ -491,25 +596,24 @@ if(!st){if(!await newPin())return;nm=await askText("Your name (shown as the edit
 else{const r=await loginDlg();if(!r)return;if(!r.n)return toast("Enter your name");if(await hashPin(r.p)!=st)return toast("Wrong PIN");nm=r.n}
 zOn(nm)};
 function initCloud(){if(cInit||!window.CLOUD||!window.CLOUD.on)return;cInit=true;CLOUD_ON=true;
-CLOUD.onAuth(u=>{if(!u&&MGR){MGR=false;try{sessionStorage.removeItem("rotaMgr")}catch(e){}}applyMgr();renderAll()});
+CLOUD.onAuth(u=>{if(!u&&MGR){MGR=false;try{sessionStorage.removeItem("rotaMgr")}catch(e){}}applyMgr();renderAll();if(u&&dirty())cPush(true)});
 CLOUD.start((d,err)=>{if(err){toast("Can't reach the shared rota");return}
 if(!d){cloudEmpty=true;applyMgr();return}
-if(d.at===lastAt||cPend)return;
-try{const inc=JSON.parse(d.json);DB=Object.assign({},DEF,inc);LS.set("rotaDB",d.json);applyStaff();const k=Object.keys(DB.weeks).sort();U=[];R=[];if(!DB.weeks[realMon]&&k.length)ensureWeek(realMon,true);if(!DB.weeks[cur])cur=k.filter(x=>x<=realMon).pop()||k[0];const f=document.activeElement,typing=f&&f.id=="dn",at=typing?f.selectionStart:0;renderAll();if(typing&&$("dn")){$("dn").focus();$("dn").setSelectionRange(at,at)}}catch(e){toast("Couldn't read the shared rota")}});
+try{incoming(d)}catch(e){toast("Couldn't read the shared rota")}});
 applyMgr()}
 window.addEventListener("cloudready",initCloud);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!cPend&&iso(new Date())!=todayISO)location.reload()});
 ["adlg","mdlg"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT"){e.preventDefault();$(id=="adlg"?"aok":"mok").click()}}));if(window.CLOUD)initCloud();
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function saveStaff(){DB.staff=ROLES.map(r=>[r[0],[...r[1]]]);rebuildNames();fixWeeks();save();renderAll()}
-function renderStaff(){$("stCard").innerHTML='<h3>Staff</h3><div class="row"><input id="stName" placeholder="New staff name" style="flex:1"><select id="stRole">'+ROLES.map(r=>`<option>${r[0]}</option>`).join("")+'</select><label>Started <input type="date" id="stStart"></label><button id="stAdd">Add</button></div>'+ROLES.map(r=>`<h4>${r[0]} (${r[1].length})</h4>`+(r[1].length?r[1].map(n=>`<div class="issue">${esc(n)}${DB.start[n]?` <small>started ${fmt(DB.start[n])}</small>`:""} <button data-sd="${encodeURIComponent(n)}" style="float:right;margin-left:6px">Start date</button><button data-rm="${encodeURIComponent(n)}" style="float:right">Remove</button><button data-rn="${encodeURIComponent(n)}" style="float:right;margin-right:6px">Rename</button></div>`).join(""):"<small>No staff</small>")).join("")+(DB.former.length?"<h4>Former staff</h4>"+DB.former.map(f=>`<div class="issue">${esc(f.n)} <small>${f.role} · left ${f.left}</small> <button data-ld="${encodeURIComponent(f.n)}" style="float:right;margin-left:6px">Leaving date</button><button data-rs="${encodeURIComponent(f.n)}" style="float:right">Rehire</button><button data-rn="${encodeURIComponent(f.n)}" style="float:right;margin-right:6px">Rename</button></div>`).join(""):"")}
+function renderStaff(){const keep=["stName","stRole","stStart"].map(id=>[id,$(id)&&$(id).value]);$("stCard").innerHTML='<h3>Staff</h3><div class="row"><input id="stName" placeholder="New staff name" style="flex:1"><select id="stRole">'+ROLES.map(r=>`<option>${r[0]}</option>`).join("")+'</select><label>Started <input type="date" id="stStart"></label><button id="stAdd">Add</button></div>'+ROLES.map(r=>`<h4>${r[0]} (${r[1].length})</h4>`+(r[1].length?r[1].map(n=>`<div class="issue">${esc(n)}${DB.start[n]?` <small>started ${fmt(DB.start[n])}</small>`:""} <button data-sd="${encodeURIComponent(n)}" style="float:right;margin-left:6px">Start date</button><button data-rm="${encodeURIComponent(n)}" style="float:right">Remove</button><button data-rn="${encodeURIComponent(n)}" style="float:right;margin-right:6px">Rename</button></div>`).join(""):"<small>No staff</small>")).join("")+(DB.former.length?"<h4>Former staff</h4>"+DB.former.map(f=>`<div class="issue">${esc(f.n)} <small>${f.role} · left ${f.left}</small> <button data-ld="${encodeURIComponent(f.n)}" style="float:right;margin-left:6px">Leaving date</button><button data-rs="${encodeURIComponent(f.n)}" style="float:right">Rehire</button><button data-rn="${encodeURIComponent(f.n)}" style="float:right;margin-right:6px">Rename</button></div>`).join(""):"");keep.forEach(([id,v])=>{if(v)$(id).value=v})}
 $("stCard").onclick=async e=>{if(!MGR)return;const rm=e.target.dataset.rm,rs=e.target.dataset.rs;if(e.target.dataset.rn)return renameAsk(decodeURIComponent(e.target.dataset.rn));
 const{sd,ld}=e.target.dataset;if(sd||ld){const n=decodeURIComponent(sd||ld),f=ld&&DB.former.find(x=>x.n==n),i=$("ain");i.type="date";let v;try{v=await askText(sd?`Start date for ${n} (leave empty if they were here before this month):`:`Last working day for ${n}:`,sd?DB.start[n]||"":f.left)}finally{i.type="text"}if(v===null||!MGR)return;if(sd){if(v)DB.start[n]=v;else delete DB.start[n]}else{if(!v)return;f.left=v}save();renderAll();return toast("Date saved")}
-if(e.target.id=="stAdd"){const n=$("stName").value.trim().replace(/\s+/g," "),role=$("stRole").value;if(!n||/[|<>"&]/.test(n)||n.length>30)return toast("Enter a valid name");if(NAMES.some(x=>x.toLowerCase()==n.toLowerCase()))return toast("That name is already on the rota");const fi=DB.former.findIndex(f=>f.n.toLowerCase()==n.toLowerCase());if(fi>=0)DB.former.splice(fi,1);ROLES.find(r=>r[0]==role)[1].push(n);if($("stStart").value)DB.start[n]=$("stStart").value;saveStaff();toast(n+" added. Set their shifts on the Rota tab.")}
+if(e.target.id=="stAdd"){const n=$("stName").value.trim().replace(/\s+/g," "),role=$("stRole").value;if(!n||/[|<>"&]/.test(n)||n.length>30)return toast("Enter a valid name");if(NAMES.some(x=>x.toLowerCase()==n.toLowerCase()))return toast("That name is already on the rota");const fi=DB.former.findIndex(f=>f.n.toLowerCase()==n.toLowerCase());if(fi>=0)DB.former.splice(fi,1);ROLES.find(r=>r[0]==role)[1].push(n);if($("stStart").value)DB.start[n]=$("stStart").value;$("stName").value=$("stStart").value="";saveStaff();toast(n+" added. Set their shifts on the Rota tab.")}
 else if(rm){const n=decodeURIComponent(rm);if(!(await ask("Remove "+n+" from the active rota? Their past shifts are kept.")))return;const r=ROLES.find(r=>r[1].includes(n));if(!r)return;r[1].splice(r[1].indexOf(n),1);DB.former.push({n,role:r[0],left:todayISO});saveStaff();toast(n+" removed")}
 else if(rs){const n=decodeURIComponent(rs),f=DB.former.find(x=>x.n==n);if(!f||NAMES.includes(n))return;DB.former.splice(DB.former.indexOf(f),1);(ROLES.find(r=>r[0]==f.role)||ROLES[0])[1].push(n);saveStaff();toast(n+" rehired")}};
 $("chPin").onclick=async()=>{if(CLOUD_ON)return toast("Passwords are managed in Firebase.");const st=LS.get("rotaPin");if(st){const a=await pinAsk("Current PIN");if(a===null)return;if(await hashPin(a)!=st)return toast("Wrong PIN")}if(await newPin())toast("PIN changed")};
-["click","pointerdown","pointermove","dragstart","dragover","drop"].forEach(t=>$("t").addEventListener(t,e=>{if(!MGR){e.stopImmediatePropagation();if(t=="dragstart")e.preventDefault()}},true));
+["pointerdown","pointermove","dragstart","dragover","drop"].forEach(t=>$("t").addEventListener(t,e=>{if(!MGR){e.stopImmediatePropagation();if(t=="dragstart")e.preventDefault()}},true));
 const entOf=n=>DB.entl&&DB.entl[n]!==undefined?+DB.entl[n]:21;
 function leaveDates(n,y){const r=[];Object.keys(DB.weeks).forEach(w=>{const a=DB.weeks[w][n];if(!a)return;a.forEach((x,i)=>{if(x=="LEAVE"){const d=addD(w,i);if(d.startsWith(y))r.push(d)}})});return[...new Set(r)].sort()}
 function leaveWarn(w,out){NAMES.forEach(n=>{const wk=DB.weeks[w]&&DB.weeks[w][n];if(!wk)return;wk.forEach((x,i)=>{if(x!="LEAVE")return;const d=addD(w,i),L=leaveDates(n,d.slice(0,4)),idx=L.indexOf(d)+1,e=entOf(n);if(idx>e)out.push({n,d:i,msg:`${n}: leave over balance (${idx} of ${e} days)`})})})}
@@ -646,9 +750,15 @@ if(LS.get("rotaMe")==o)LS.set("rotaMe",n);if(meN==o)meN=n;if(sel==o){sel=n;$("in
 async function renameAsk(o){const v=await askText("Correct the spelling of "+o+":",o);if(v===null||!MGR)return;const n=v.trim().replace(/\s+/g," ");if(n==o)return;if(!n||/[|<>"&]/.test(n)||n.length>30)return toast("Enter a valid name");
 if([...NAMES,...DB.former.map(f=>f.n)].some(x=>x!=o&&x.toLowerCase()==n.toLowerCase()))return toast("That name is already used");renameStaff(o,n);toast(o+" renamed to "+n)}
 const DRAW={rota:[render],today:[renderToday,renderDayCols],me:[renderMe],now:[renderNow],ins:[renderIns],abs:[renderAbs,renderTrends],leave:[renderPH,renderLeave,renderHol],rep:[renderPay],staff:[renderStaff],arch:[renderArch]};
-function renderAll(){applyTimes(cur);const on=document.querySelector("#tabs button.on"),v=on?on.dataset.v:"rota";if(v!="rota")renderTop();DRAW[v].forEach(f=>f());renderChg();if(v=="rota"&&sel&&NAMES.includes(sel)&&DB.weeks[cur][sel])showInfo(sel);applyTimes(cur);applyMgr()}
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key=="z"){e.preventDefault();$("undo").click()}if((e.ctrlKey||e.metaKey)&&e.key=="y"){e.preventDefault();$("redo").click()}});
+/* ===== New Year's Day touch (add ?newyear to the address to preview) ===== */
+const isNewYear=()=>iso(new Date()).slice(5)=="01-01"||/[?&]newyear\b/.test(location.search);
+function festive(v){const on=(v=="rota"||v=="me")&&isNewYear(),box=$("sparks");$("ny").hidden=!on;
+if(!on){box.innerHTML="";return}if(box.firstChild)return;
+box.innerHTML=Array.from({length:28},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${(8+Math.random()*10).toFixed(0)}px;animation-duration:${(6+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s">${Math.random()<.6?"✦":"✧"}</i>`).join("")+Array.from({length:40},(_,i)=>`<i class="cf" style="left:${(Math.random()*100).toFixed(1)}%;background:${["#5f93b5","#b87787","#6f9877","#8479ab","#c9a227","#d9734e"][i%6]};animation-duration:${(4+Math.random()*4).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s"></i>`).join("")}
+function renderAll(){applyTimes(cur);sizeWarn();refreshTip();const on=document.querySelector("#tabs button.on"),v=on?on.dataset.v:"rota";if(v!="rota")renderTop();DRAW[v].forEach(f=>f());festive(v);renderChg();if(v=="rota"&&sel&&NAMES.includes(sel)&&DB.weeks[cur][sel])showInfo(sel);applyTimes(cur);applyMgr()}
+document.addEventListener("keydown",e=>{if(e.key=="Escape")hideTip();if((e.ctrlKey||e.metaKey)&&e.key=="z"){e.preventDefault();$("undo").click()}if((e.ctrlKey||e.metaKey)&&e.key=="y"){e.preventDefault();$("redo").click()}});
 PHREADY=true;drawBrushes();renderAll();
+if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script><script type="module">
 const C=window.ROTA_FIREBASE;
 if(C&&C.apiKey&&!/PASTE/.test(C.apiKey)){try{
@@ -656,7 +766,7 @@ const V="10.12.2",b="https://www.gstatic.com/firebasejs/"+V+"/";
 const [A,F,U]=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-firestore.js"),import(b+"firebase-auth.js")]);
 const app=A.initializeApp(C),db=F.getFirestore(app),au=U.getAuth(app),ref=F.doc(db,"rota","main");
 window.CLOUD={on:true,login:(e,p)=>U.signInWithEmailAndPassword(au,e,p),logout:()=>U.signOut(au),user:()=>au.currentUser,onAuth:cb=>U.onAuthStateChanged(au,cb),
-push:(json,by,at)=>F.setDoc(ref,{json,by,at}),start:cb=>F.onSnapshot(ref,s=>cb(s.exists()?s.data():null),err=>cb(null,err))};
+txn:(fn,by,at)=>F.runTransaction(db,async t=>{const s=await t.get(ref),json=fn(s.exists()?s.data().json:null);t.set(ref,{json,by,at});return json}),start:cb=>F.onSnapshot(ref,s=>{if(!s.exists()&&s.metadata.fromCache)return;cb(s.exists()?s.data():null)},err=>cb(null,err))};
 }catch(e){console.error("Firebase failed to load",e)}}
 window.dispatchEvent(new Event("cloudready"));
 </script>
